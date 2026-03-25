@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Era | Branding Studio</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: '#091E2C',
+                            deep: '#05303F',
+                            primary: '#01859C',
+                            accent: '#FF8718',
+                            neutral: '#C9CCC1',
+                            white: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Anton', 'sans-serif'],
+                        body: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ícones -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <style>
+        :root {
+            --color-base: #091E2C;
+            --color-deep: #05303F;
+            --color-primary: #01859C;
+            --color-accent: #FF8718;
+            --color-neutral: #C9CCC1;
+            --color-white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--color-base);
+            background-image: radial-gradient(circle at 50% 10%, var(--color-deep) 0%, var(--color-base) 70%);
+            background-attachment: fixed;
+            color: var(--color-neutral);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Global Vertical Rhythm */
+        section {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+        @media (min-width: 768px) {
+            section {
+                padding-top: 120px;
+                padding-bottom: 120px;
+            }
+        }
+        /* Override: sintoma panels use min-h-screen, no extra padding */
+        section.sintoma-panel {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            body { cursor: auto; }
+            #cursor { display: none !important; }
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed; top: 0; left: 0;
+            width: 20px; height: 20px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate3d(-50%, -50%, 0);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border 0.3s;
+            mix-blend-mode: lighten;
+            will-change: transform;
+        }
+        #cursor.hovered {
+            width: 80px; height: 80px;
+            background: rgba(255, 135, 24, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            mix-blend-mode: normal;
+        }
+
+        /* Ambient Liquid Blobs */
+        .liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: -1;
+            will-change: transform;
+            animation: float 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes float {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(40px, 60px, 0) scale(1.15); }
+        }
+
+        /* Subte Grain/Noise */
+        .noise-overlay {
+            position: fixed; inset: 0; pointer-events: none; z-index: 9000;
+            opacity: 0.05; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        /* Text Split */
+        .word-wrap {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: 0.1em; /* To not cut off descending text */
+        }
+        .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+
+        /* Shimmer Button */
+        .shimmer-btn-wrap {
+            position: relative;
+            display: inline-flex;
+            overflow: hidden;
+            border-radius: 9999px;
+            padding: 2px;
+            transition: transform 0.3s;
+            will-change: transform;
+        }
+        .shimmer-btn-wrap:hover {
+            transform: scale(1.02);
+        }
+        .shimmer-btn-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -1000%;
+            animation: spin 3s linear infinite;
+            background: conic-gradient(from 0deg, transparent 0 320deg, var(--color-white) 360deg);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .shimmer-btn-wrap:hover::before {
+            opacity: 1;
+        }
+        .shimmer-btn-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-base);
+            border-radius: 9999px;
+            padding: 1rem 2rem;
+            z-index: 10;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Shimmer Bright variant — increased glow */
+        .shimmer-btn-wrap.shimmer-bright::before {
+            opacity: 0.85;
+        }
+        .shimmer-btn-wrap.shimmer-bright:hover::before {
+            opacity: 1;
+        }
+        .shimmer-btn-wrap.shimmer-bright {
+            box-shadow: 0 0 20px rgba(255,135,24,0.25);
+        }
+        .shimmer-btn-wrap.shimmer-bright:hover {
+            box-shadow: 0 0 30px rgba(255,135,24,0.4);
+        }
+
+        /* Glass Panel / Floating Card */
+        .glass-panel {
+            background: rgba(9, 30, 44, 0.4);
+            backdrop-filter: blur(16px) saturate(180%);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-left: 1px solid rgba(255,255,255,0.05);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(1, 133, 156, 0.25);
+            border-color: rgba(255,255,255,0.2);
+        }
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .glass-panel:hover::before {
+            left: 100%;
+            transition: 0.7s ease-in-out;
+        }
+
+        /* Flashlight Card */
+        .flashlight-card {
+            position: relative;
+        }
+        .flashlight-card::after {
+             content: "";
+             position: absolute;
+             inset: 0px;
+             background: radial-gradient(
+                 600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+                 rgba(1, 133, 156, 0.15),
+                 transparent 40%
+             );
+             opacity: 0;
+             transition: opacity 0.5s;
+             pointer-events: none;
+             z-index: 2;
+             border-radius: inherit;
+        }
+        .flashlight-card:hover::after { opacity: 1; }
+
+
+
+        /* Bounce Animation */
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 2s infinite ease-in-out;
+        }
+        
+        /* Floating Cards */
+        .floating-card {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s;
+            will-change: transform;
+        }
+        .floating-card.is-hovering {
+            z-index: 50;
+            box-shadow: 0 25px 40px -10px rgba(1, 133, 156, 0.3);
+            border-color: rgba(1, 133, 156, 0.5);
+        }
+
+        /* Lateral Pin Mobile Styles */
+        .indicator-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left;
+        }
+        .active-progress-line {
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Mobile Vertical Pin Archetypes */
+        .archetype-mobile-pin {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .archetype-cards-stack {
+            display: flex;
+            flex-direction: column;
+            padding: 6vh 0;
+        }
+        .mobile-archetype-card-v2 {
+            min-height: 75vh;
+            height: auto;
+            padding: 40px 24px;
+            flex-shrink: 0;
+            margin: 6vh 0;
+            will-change: transform;
+            background: rgba(9, 30, 44, 0.95);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .mobile-indicators-overlay {
+            background: none;
+        }
+
+        /* --- NOVAS SEÇÕES / EXPANSÃO --- */
+        
+
+
+        /* Navbar Pill & Mobile Menu */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 2px; background-color: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: var(--color-white); }
+        
+        #hamburger-btn.active .top-line { transform: translateY(4px) rotate(45deg); }
+        #hamburger-btn.active .bottom-line { transform: translateY(-4px) rotate(-45deg); }
+
+
+
+        /* Beam Border animado para botões/cards */
+        .beam-border-h {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+            background: rgba(255,255,255,0.05); overflow: hidden; z-index: 10;
+        }
+        .beam-border-h::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+            transform: translateX(-100%);
+            animation: beam-slide 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes beam-slide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Marquee Depoimentos */
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* CTA Pulso */
+        .cta-blob {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(1,133,156,0.3), transparent 70%);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: ctaPulse 4s ease-in-out infinite;
+        }
+        @keyframes ctaPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        }
+
+
+    
+        /* --- ARQUÉTIPOS SWIPER SLIDER --- */
+        .archetype-swiper-wrap {
+            position: relative;
+            padding: 0 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .archetype-swiper {
+            overflow: hidden;
+            padding: 30px 0 40px;
+        }
+        .archetype-swiper .swiper-slide {
+            width: 300px;
+            height: 420px;
+            border-radius: 16px;
+            border: 1px solid rgba(1, 133, 156, 0.2);
+            transition: opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+            opacity: 0.55;
+            transform: scale(0.92);
+        }
+        .archetype-swiper .swiper-slide-active {
+            opacity: 1;
+            transform: scale(1);
+            border-color: rgba(1, 133, 156, 0.6);
+            box-shadow: 0 0 30px rgba(1, 133, 156, 0.2), 0 0 60px rgba(1, 133, 156, 0.08);
+        }
+        .archetype-swiper .swiper-slide .glass-panel {
+            width: 100%;
+            height: 100%;
+            padding: 24px !important;
+            margin: 0 !important;
+            min-height: auto !important;
+            display: flex;
+            flex-direction: column;
+        }
+        .archetype-swiper .swiper-slide .glass-panel:hover {
+            transform: none !important;
+            box-shadow: none !important;
+            border-color: inherit !important;
+        }
+        .archetype-swiper .swiper-slide .glass-panel::before {
+            display: none !important;
+        }
+        .archetype-card-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 10px rgba(1, 133, 156, 0.5));
+        }
+        .archetype-card-name {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-white);
+            margin-bottom: 4px;
+        }
+        .archetype-card-keyword {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+        .archetype-card-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--color-neutral);
+            opacity: 0.8;
+            margin-bottom: auto;
+            flex: 1;
+        }
+        .archetype-card-brands {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .archetype-card-brands li {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .archetype-card-brands li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            flex-shrink: 0;
+        }
+        /* Navigation arrows */
+        .archetype-swiper-prev,
+        .archetype-swiper-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--color-primary);
+            background: rgba(5, 48, 63, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .archetype-swiper-prev:hover,
+        .archetype-swiper-next:hover {
+            background: var(--color-primary);
+            color: var(--color-base);
+        }
+        .archetype-swiper-prev { left: 0; }
+        .archetype-swiper-next { right: 0; }
+        .archetype-cta-wrap {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        @media (max-width: 768px) {
+            .archetype-swiper-wrap {
+                padding: 0 16px;
+            }
+            .archetype-swiper .swiper-slide {
+                width: 280px;
+                height: 400px;
+            }
+            .archetype-swiper-prev,
+            .archetype-swiper-next {
+                width: 36px;
+                height: 36px;
+            }
+        }
+</style>
+</head>
+<body class="selection:bg-brand-accent selection:text-white overflow-x-hidden w-full relative">
+
+    <div id="cursor"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Ocean Audio -->
+    <audio id="ocean-sound" loop preload="none">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2512/2512-preview.mp3" type="audio/mpeg">
+    </audio>
+
+
+
+
+    <!-- Liquid Backgrounds -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-2]">
+        <div class="liquid-blob" style="background-color: var(--color-primary); width: 600px; height: 600px; top: -100px; left: -200px; animation-duration: 20s;"></div>
+        <div class="liquid-blob" style="background-color: var(--color-deep); width: 800px; height: 800px; top: 30%; right: -200px; animation-duration: 25s; animation-delay: -5s;"></div>
+    </div>
+
+    <!-- Phase 3: PRELOADER -->
+    <div id="preloader" class="fixed inset-0 z-[10000] pointer-events-none flex flex-col justify-center items-center">
+        <!-- Curtains -->
+        <div class="preloader-curtain-top absolute top-0 left-0 w-full h-[50vh] bg-brand-base z-0 overflow-hidden"></div>
+        <div class="preloader-curtain-bottom absolute bottom-0 left-0 w-full h-[50vh] bg-brand-base z-0 overflow-hidden"></div>
+        
+        <!-- Preloader Content -->
+        <div class="preloader-content relative z-10 flex flex-col items-center opacity-0 translate-y-4">
+            <!-- Logo Nova Era -->
+            <img src="Brandbook%20Nova%20Era/image-Photoroom%204.png" alt="Nova Era Branding Studio" class="w-72 md:w-[28rem] lg:w-[36rem] max-w-[90vw] object-contain drop-shadow-2xl -mb-8 md:-mb-12 lg:-mb-16">
+            
+            <span class="font-sans font-light text-xs md:text-sm tracking-[0.3em] uppercase text-brand-neutral/80 mb-6">
+                Branding Studio
+            </span>
+            
+            <div class="w-64 md:w-96 h-[2px] bg-white/10 rounded-full overflow-hidden relative mb-3">
+                <div id="preloader-bar" class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-brand-primary to-brand-accent shadow-[0_0_10px_rgba(1,133,156,0.8)]"></div>
+            </div>
+            
+            <div class="flex justify-between w-64 md:w-96 items-center">
+                <p class="text-[10px] tracking-widest uppercase text-brand-neutral/50 font-medium">Carregando experiência</p>
+                <p id="preloader-percent" class="font-mono text-xs text-brand-accent font-bold">0%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 3: NAVBAR (Pill + CTA) -->
+    <header id="main-header" class="fixed top-6 md:top-8 w-full z-[60] pointer-events-none px-8 md:px-16 flex justify-center items-center opacity-0 translate-y-[-20px]">
+        
+        <!-- Pill Nav -->
+        <nav class="pill-nav pointer-events-auto flex items-center justify-between w-full md:w-auto md:bg-brand-base/80 md:backdrop-blur-md md:border md:border-brand-primary/30 md:rounded-full px-0 md:px-6 py-2 md:py-3 md:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
+            
+            <!-- Logo area (Left) -->
+            <!-- ⚠️ SUBSTITUIR: caminho/imagem -->
+            <a href="#" class="cursor-hover group flex items-center -ml-2.5 md:ml-0 mr-0 md:mr-32 relative z-10 shrink-0 translate-y-1 md:translate-y-[2px]" style="transform-origin: left center;">
+                <!-- Logo Imagem -->
+                <img src="Brandbook%20Nova%20Era/image-Photoroom%204.png" alt="Nova Era Logo" class="h-8 md:h-12 w-auto object-contain transition-transform group-hover:scale-[2.6] scale-[2.5]" style="pointer-events: none; transform-origin: left center;">
+            </a>
+            
+            <!-- Desktop Links (Center) -->
+            <div class="hidden md:flex items-center gap-8 mr-8 relative z-20">
+                <a href="#manifesto" class="nav-link text-[11px] font-bold uppercase tracking-widest text-brand-neutral hover:text-brand-white transition-colors relative">Sobre Nós</a>
+                <a href="#processo" class="nav-link text-[11px] font-bold uppercase tracking-widest text-brand-neutral hover:text-brand-white transition-colors relative">Serviços</a>
+                <a href="#cases" class="nav-link text-[11px] font-bold uppercase tracking-widest text-brand-neutral hover:text-brand-white transition-colors relative">Cases</a>
+                <a href="#arquetipos" class="nav-link text-[11px] font-bold uppercase tracking-widest text-brand-neutral hover:text-brand-white transition-colors relative">Arquétipos</a>
+                <a href="#" class="cursor-hover px-4 py-2 rounded-full border border-brand-primary text-brand-primary text-[11px] font-bold uppercase tracking-widest hover:bg-brand-primary hover:text-brand-base transition-colors flex items-center gap-2">
+                    Faça seu Teste de Arquétipo <iconify-icon icon="solar:magic-stick-3-bold-duotone" class="text-sm"></iconify-icon>
+                </a>
+            </div>
+            
+            <!-- Hamburger (Right) -->
+            <button id="hamburger-btn" class="cursor-hover flex flex-col justify-center items-center w-8 h-8 gap-1.5 group mr-0" style="transform-origin: right center;">
+                <div class="w-6 h-[2px] bg-brand-white transition-all duration-300 origin-center top-line"></div>
+                <div class="w-6 h-[2px] bg-brand-white transition-all duration-300 origin-center bottom-line"></div>
+            </button>
+            
+        </nav>
+        
+        <!-- External CTA Button (Desktop only) -->
+        <div class="hidden md:block absolute right-8 pointer-events-auto">
+            <a href="#contato" class="cursor-hover px-6 py-3 rounded-full bg-brand-accent text-brand-white text-[11px] font-bold uppercase tracking-widest hover:bg-brand-white hover:text-brand-base transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(255,135,24,0.3)] group">
+                Fale Conosco <iconify-icon icon="solar:arrow-right-linear" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+            </a>
+        </div>
+        
+    </header>
+
+    <!-- Phase 3: MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-deep/95 backdrop-blur-xl z-[50] flex flex-col justify-center items-center opacity-0 invisible">
+        <div class="mobile-links flex flex-col items-center gap-8 text-center">
+            <a href="#manifesto" class="mobile-link overflow-hidden"><div class="font-heading text-3xl text-brand-white hover:text-brand-primary transition-colors translate-y-[100%]">SOBRE NÓS</div></a>
+            <a href="#processo" class="mobile-link overflow-hidden"><div class="font-heading text-3xl text-brand-white hover:text-brand-primary transition-colors translate-y-[100%]">SERVIÇOS</div></a>
+            <a href="#cases" class="mobile-link overflow-hidden"><div class="font-heading text-3xl text-brand-white hover:text-brand-primary transition-colors translate-y-[100%]">CASES</div></a>
+            <a href="#arquetipos" class="mobile-link overflow-hidden"><div class="font-heading text-3xl text-brand-white hover:text-brand-primary transition-colors translate-y-[100%]">ARQUÉTIPOS</div></a>
+            
+            <a href="#" class="mobile-link overflow-hidden mt-6 text-brand-primary group"><div class="font-heading text-2xl group-hover:text-white transition-colors translate-y-[100%]">FAÇA SEU TESTE DE ARQUÉTIPO</div></a>
+            
+            <div class="mobile-link overflow-hidden mt-8">
+                <a href="#contato" class="shimmer-btn-wrap cursor-hover translate-y-[100%]">
+                    <div class="shimmer-btn-inner gap-2 bg-brand-accent hover:bg-brand-white transition-colors group px-8 py-4">
+                        <span class="text-sm font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors">Fale Conosco</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-xl text-brand-white group-hover:text-brand-base transition-colors"></iconify-icon>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex flex-col justify-center pt-28 md:pt-52 overflow-hidden">
+        <!-- Hero Background Image from design_system.html -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551244072-5d12893278ab?q=80&w=2669&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay hero-parallax"></div>
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto px-8 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            
+            <!-- COlUNA ESQUERDA: COPY -->
+            <div class="lg:col-span-7 z-20 flex flex-col items-start pt-8 lg:pt-0">
+                
+                <!-- Badge -->
+                <div class="hero-badge inline-flex items-center gap-2 border border-brand-primary/40 bg-brand-base/50 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 cursor-hover max-w-full overflow-hidden">
+                    <span class="w-2 h-2 rounded-full bg-brand-primary animate-[pulse_2s_infinite] shrink-0"></span>
+                    <span class="text-[9px] md:text-xs font-semibold uppercase tracking-widest text-brand-neutral whitespace-nowrap truncate">
+                        Branding Estratégico & Posicionamento
+                    </span>
+                </div>
+                
+                <!-- Heading -->
+                <h1 class="hero-heading font-heading text-5xl md:text-7xl lg:text-[6.5rem] leading-[1.1] text-brand-white tracking-tight drop-shadow-2xl">
+                    <div class="split-target">SUA MARCA</div>
+                    <div class="split-target pb-1">TEM QUE SER</div>
+                    <div class="split-target text-brand-accent">LEMBRADA.</div>
+                </h1>
+                
+                <!-- Subtexto -->
+                <p class="hero-subtext mt-6 text-lg max-w-lg leading-relaxed text-brand-neutral font-light">
+                    Em um mercado barulhento, negócios sem clareza disputam preço. 
+                    Construímos marcas estratégicas, verdadeiras e impossíveis de ignorar.
+                </p>
+                
+
+                
+                <!-- CTAs -->
+                <div class="hero-cta flex flex-wrap items-center gap-4 md:gap-6 mt-10 w-full">
+                    <!-- TODO: Substituir href "#contato" pelo link ou mailto correto -->
+                    <a href="#contato" class="shimmer-btn-wrap shimmer-bright cursor-hover">
+                        <div class="shimmer-btn-inner gap-3 bg-brand-accent hover:bg-brand-white transition-colors group justify-center px-4 md:px-8 py-4">
+                            <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors whitespace-nowrap">
+                                Quero Posicionar Minha Marca
+                            </span>
+                            <iconify-icon icon="solar:arrow-right-up-bold-duotone" class="text-xl text-brand-white group-hover:text-brand-base transition-colors shrink-0"></iconify-icon>
+                        </div>
+                    </a>
+                    
+
+                </div>
+                
+            </div>
+            
+            <!-- Hero Images (Floating Cards) -->
+            <div class="lg:col-span-5 relative h-[500px] hidden lg:flex items-center justify-center perspective-[1000px] z-10 w-full">
+                <!-- Main Canvas -->
+                <div class="relative z-20 w-72 aspect-[3/4] bg-brand-deep border border-brand-primary/20 shadow-2xl floating-card hero-visual-card transform rotate-[-3deg] p-4 flex flex-col justify-between">
+                    <!-- CSS Mock Graphic (Substitui img externa por vetor interno) -->
+                    <div class="w-full h-[85%] bg-gradient-to-br from-brand-base to-brand-deep border border-white/5 rounded-sm p-3 flex flex-col gap-2 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20"></div>
+                        <div class="h-6 w-full flex items-center gap-1 border-b border-white/10 pb-2 z-10">
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#fbbf24]"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#34d399]"></div>
+                        </div>
+                        <div class="flex-1 border border-white/5 rounded backdrop-blur-md bg-white/5 flex items-center justify-center z-10">
+                            <iconify-icon icon="solar:waterdrops-bold-duotone" class="text-4xl text-brand-primary/50"></iconify-icon>
+                        </div>
+                        <div class="h-8 flex items-center gap-2 z-10">
+                            <div class="w-6 h-6 rounded-full bg-brand-primary border border-white/10 shadow-lg"></div>
+                            <div class="w-6 h-6 rounded-full bg-brand-accent border border-white/10 shadow-lg shadow-brand-accent/20" style="transform: translateX(-10px);"></div>
+                            <div class="w-1/2 h-1.5 bg-white/20 rounded-full ml-auto"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center px-1">
+                        <span class="text-[10px] uppercase font-mono tracking-widest text-brand-primary">01 Estética</span>
+                        <iconify-icon icon="solar:layers-bold-duotone" class="text-brand-neutral"></iconify-icon>
+                    </div>
+                </div>
+                <!-- Back Canvas -->
+                <div class="absolute top-[5%] right-0 lg:right-4 w-48 aspect-square bg-brand-base border border-white/10 shadow-xl floating-card hero-visual-card z-10 transform rotate-[6deg] overflow-hidden">
+                    <div class="w-full h-full bg-gradient-to-br from-brand-primary/40 to-brand-base flex items-center justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold-duotone" class="text-6xl text-brand-neutral/30"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="hero-scroll-indicator relative md:absolute mt-28 md:mt-0 bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 cursor-hover">
+            <span class="text-[11px] md:text-sm uppercase font-bold tracking-[0.2em] text-brand-neutral/70">Explorar</span>
+            <iconify-icon icon="solar:arrow-down-linear" class="text-brand-primary text-3xl animate-bounce-subtle"></iconify-icon>
+        </div>
+        
+    </section>
+
+    <!-- SEÇÃO 2 — MANIFESTO -->
+    <section id="manifesto" class="relative min-h-[120vh] flex flex-col justify-center bg-brand-base z-10">
+        <div class="max-w-6xl mx-auto px-6 text-center lg:text-left">
+            <h2 class="font-heading text-5xl md:text-7xl lg:text-[8rem] leading-[1] text-brand-white tracking-tighter">
+                <span class="manifesto-word">TODA</span> <span class="manifesto-word">MARCA</span><br>
+                <span class="manifesto-word">COMEÇA</span> <span class="manifesto-word">COM</span> <span class="manifesto-word">UMA</span> <span class="manifesto-word">PERGUNTA:</span><br>
+                <span class="manifesto-word text-brand-primary">QUEM</span> <span class="manifesto-word text-brand-primary">SOU</span> <span class="manifesto-word text-brand-primary">EU?</span>
+            </h2>
+            <div class="h-32"></div>
+            <h2 class="font-heading text-5xl md:text-7xl lg:text-[8rem] leading-[1] text-brand-white tracking-tighter text-center lg:text-right">
+                <span class="manifesto-word">NÃO</span> <span class="manifesto-word">COMO</span> <span class="manifesto-word">PRODUTO.</span><br>
+                <span class="manifesto-word">NÃO</span> <span class="manifesto-word">COMO</span> <span class="manifesto-word">EMPRESA.</span><br>
+                <span class="manifesto-word text-brand-accent">COMO</span> <span class="manifesto-word text-brand-accent">VERDADE.</span>
+            </h2>
+            <div class="h-32"></div>
+            <h2 class="font-heading text-5xl md:text-7xl lg:text-[8rem] leading-[1] text-brand-white tracking-tighter text-center">
+                <span class="manifesto-word">ISSO</span> <span class="manifesto-word">É</span> <span class="manifesto-word">O</span> <span class="manifesto-word">QUE</span> <span class="manifesto-word">CONSTRUÍMOS.</span>
+            </h2>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3 — O PROBLEMA (Layered Pinning) -->
+    <div id="problema-container" class="relative bg-brand-deep w-full z-10">
+        
+        <!-- Panel 0: Title -->
+        <section class="sintoma-panel relative min-h-screen flex flex-col justify-center items-center text-center px-6 bg-brand-base z-10">
+            <div class="inline-flex items-center gap-2 border border-brand-primary/40 bg-brand-base/50 backdrop-blur-sm rounded-full px-4 py-1.5 mb-8">
+                <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+                <span class="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-brand-neutral">Por que Branding?</span>
+            </div>
+            <h2 class="font-heading text-4xl sm:text-5xl md:text-7xl lg:text-[6rem] leading-[1] text-white drop-shadow-2xl">
+                OS 3 SINTOMAS DA<br><span class="text-brand-primary">INVISIBILIDADE</span>
+            </h2>
+            <div class="mt-16 animate-bounce">
+                <iconify-icon icon="solar:round-alt-arrow-down-linear" class="text-4xl text-brand-neutral/50"></iconify-icon>
+            </div>
+        </section>
+
+        <!-- Panel 01 -->
+        <section class="sintoma-panel relative min-h-screen flex flex-col justify-center px-6 md:px-24 bg-brand-deep z-20 border-t border-brand-primary/20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+            <div class="max-w-4xl mx-auto w-full relative">
+                <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+                <span class="text-sm md:text-base uppercase font-mono tracking-widest text-brand-primary font-bold">01 O Problema</span>
+                <div class="w-16 h-[2px] bg-brand-primary/30 my-6"></div>
+                <h3 class="font-heading text-4xl sm:text-5xl md:text-[6rem] text-white mb-6 md:mb-8 break-words">INVISIBILIDADE</h3>
+                <p class="text-base md:text-3xl text-brand-neutral/80 font-light leading-relaxed max-w-3xl">
+                    Você existe, mas ninguém lembra. <br>Em mercados saturados, sem uma identidade clara, sua marca vira ruído de fundo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel 02 -->
+        <section class="sintoma-panel relative min-h-screen flex flex-col justify-center px-6 md:px-24 bg-brand-base z-30 border-t border-brand-primary/20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+            <div class="max-w-4xl mx-auto w-full relative">
+                <div class="absolute -left-20 top-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+                <span class="text-sm md:text-base uppercase font-mono tracking-widest text-brand-primary font-bold">02 O Problema</span>
+                <div class="w-16 h-[2px] bg-brand-primary/30 my-6"></div>
+                <h3 class="font-heading text-4xl sm:text-5xl md:text-[6rem] text-white mb-6 md:mb-8 break-words">COMODITIZAÇÃO</h3>
+                <p class="text-base md:text-3xl text-brand-neutral/80 font-light leading-relaxed max-w-3xl">
+                    Quando sua marca não tem posicionamento claro, o único argumento que resta é o preço. E guerras de preço não têm vencedores.
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel 03 -->
+        <section class="sintoma-panel relative min-h-screen flex flex-col justify-center px-6 md:px-24 bg-brand-deep z-40 border-t border-brand-primary/20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+            <div class="max-w-4xl mx-auto w-full relative">
+                <div class="absolute inset-0 bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+                <span class="text-sm md:text-base uppercase font-mono tracking-widest text-brand-primary font-bold">03 O Problema</span>
+                <div class="w-16 h-[2px] bg-brand-primary/30 my-6"></div>
+                <h3 class="font-heading text-4xl sm:text-5xl md:text-[6rem] text-white mb-6 md:mb-8 break-words">INCONSISTÊNCIA</h3>
+                <p class="text-base md:text-3xl text-brand-neutral/80 font-light leading-relaxed max-w-3xl">
+                    Uma marca que fala diferente em cada ponto de contato não é reconhecida. E o que não é reconhecido, não é lembrado.
+                </p>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- SEÇÃO 4 — COMO TRABALHAMOS (PROCESSO) -->
+    <section id="processo" class="process-section relative bg-brand-base z-10 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-8 md:px-16">
+            <div class="text-center mb-24 scroll-reveal">
+                <span class="text-xs uppercase font-mono tracking-widest text-brand-primary mb-4 block">O MÉTODO NOVA ERA</span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-6 scroll-heading">COMO TRABALHAMOS</h2>
+            </div>
+            
+            <div class="relative w-full max-w-4xl mx-auto">
+                <!-- Linha central animada -->
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2">
+                    <div class="timeline-line w-full h-full bg-brand-primary"></div>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Stage 01 -->
+                    <div class="process-card flex flex-col md:flex-row items-center justify-between group">
+                        <div class="w-full md:w-5/12 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 relative">
+                            <!-- Mobile Node dot -->
+                            <div class="w-4 h-4 rounded-full bg-brand-primary absolute left-[10px] top-6 -translate-x-1/2 md:hidden"></div>
+                            <span class="font-heading text-6xl text-brand-primary opacity-50">01</span>
+                            <h3 class="font-heading text-3xl text-white my-2">MERGULHO</h3>
+                            <p class="text-brand-neutral/70 font-light leading-relaxed">Investigamos fundo. Entrevistas com stakeholders, análise de mercado e concorrentes, mapeamento de tensões internas. Sem atalhos.</p>
+                        </div>
+                        <div class="hidden md:flex w-2/12 justify-center relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-base border-2 border-brand-primary z-10 group-hover:scale-150 transition-transform group-hover:bg-brand-primary"></div>
+                        </div>
+                        <div class="w-full md:w-5/12 hidden md:block"></div>
+                    </div>
+
+                    <!-- Stage 02 -->
+                    <div class="process-card flex flex-col md:flex-row items-center justify-between group">
+                        <div class="w-full md:w-5/12 hidden md:block"></div>
+                        <div class="hidden md:flex w-2/12 justify-center relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-base border-2 border-brand-primary z-10 group-hover:scale-150 transition-transform group-hover:bg-brand-primary"></div>
+                        </div>
+                        <div class="w-full md:w-5/12 text-left pl-12 md:pl-12 relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-primary absolute left-[10px] top-6 -translate-x-1/2 md:hidden"></div>
+                            <span class="font-heading text-6xl text-brand-primary opacity-50">02</span>
+                            <h3 class="font-heading text-3xl text-white my-2">DIAGNÓSTICO</h3>
+                            <p class="text-brand-neutral/70 font-light leading-relaxed">Identificamos padrões, oportunidades e o que está travando o crescimento da sua marca. Entregamos um mapa claro do território.</p>
+                        </div>
+                    </div>
+
+                    <!-- Stage 03 -->
+                    <div class="process-card flex flex-col md:flex-row items-center justify-between group">
+                        <div class="w-full md:w-5/12 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-primary absolute left-[10px] top-6 -translate-x-1/2 md:hidden"></div>
+                            <span class="font-heading text-6xl text-brand-primary opacity-50">03</span>
+                            <h3 class="font-heading text-3xl text-white my-2">CONSTRUÇÃO</h3>
+                            <p class="text-brand-neutral/70 font-light leading-relaxed">Definimos posicionamento, arquitetura de marca, identidade verbal e visual. Tudo estratégico, tudo aplicável.</p>
+                        </div>
+                        <div class="hidden md:flex w-2/12 justify-center relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-base border-2 border-brand-primary z-10 group-hover:scale-150 transition-transform group-hover:bg-brand-primary"></div>
+                        </div>
+                        <div class="w-full md:w-5/12 hidden md:block"></div>
+                    </div>
+
+                    <!-- Stage 04 -->
+                    <div class="process-card flex flex-col md:flex-row items-center justify-between group">
+                        <div class="w-full md:w-5/12 hidden md:block"></div>
+                        <div class="hidden md:flex w-2/12 justify-center relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-base border-2 border-brand-primary z-10 group-hover:scale-150 transition-transform group-hover:bg-brand-primary"></div>
+                        </div>
+                        <div class="w-full md:w-5/12 text-left pl-12 md:pl-12 relative">
+                            <div class="w-4 h-4 rounded-full bg-brand-primary absolute left-[10px] top-6 -translate-x-1/2 md:hidden"></div>
+                            <span class="font-heading text-6xl text-brand-primary opacity-50">04</span>
+                            <h3 class="font-heading text-3xl text-white my-2">ATIVAÇÃO</h3>
+                            <p class="text-brand-neutral/70 font-light leading-relaxed">Acompanhamos a implementação. A marca nova precisa viver — treinamos times, revisamos aplicações, garantimos consistência.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5 — PILARES DA MARCA -->
+    <section id="pilares" class="relative bg-brand-deep z-10">
+        <div class="max-w-6xl mx-auto px-8 md:px-16">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="font-heading text-5xl md:text-6xl text-white scroll-heading">NOSSOS PILARES</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pilar 01 -->
+                <div class="flashlight-card glass-panel p-8 rounded-xl border border-white/5 group pillar-card">
+                    <div class="beam-border-h"></div>
+                    <iconify-icon icon="solar:target-bold-duotone" class="text-5xl text-brand-primary mb-6 opacity-80 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                    <span class="text-xs uppercase font-mono tracking-widest text-brand-neutral/50 block mb-2">Pilar 01</span>
+                    <h3 class="font-heading text-3xl text-white mb-4">ESTRATÉGIA</h3>
+                    <div class="card-description max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-out">
+                        <p class="text-brand-neutral/80 font-light leading-relaxed mt-4">
+                            Posicionamento, proposta de valor, arquitetura de marca. A fundação de tudo. Sem estratégia, o design é apenas decoração.
+                        </p>
+                    </div>
+                </div>
+                <!-- Pilar 02 -->
+                <div class="flashlight-card glass-panel p-8 rounded-xl border border-white/5 group pillar-card">
+                    <div class="beam-border-h"></div>
+                    <iconify-icon icon="solar:mirror-left-bold-duotone" class="text-5xl text-brand-primary mb-6 opacity-80 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                    <span class="text-xs uppercase font-mono tracking-widest text-brand-neutral/50 block mb-2">Pilar 02</span>
+                    <h3 class="font-heading text-3xl text-white mb-4">IDENTIDADE</h3>
+                    <div class="card-description max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-out">
+                        <p class="text-brand-neutral/80 font-light leading-relaxed mt-4">
+                            Logo, paleta, tipografia, tom de voz. A marca que o mundo vai ver e ouvir, traduzindo a essência invisível de forma tangível.
+                        </p>
+                    </div>
+                </div>
+                <!-- Pilar 03 -->
+                <div class="flashlight-card glass-panel p-8 rounded-xl border border-white/5 group pillar-card">
+                    <div class="beam-border-h"></div>
+                    <iconify-icon icon="solar:map-point-wave-bold-duotone" class="text-5xl text-brand-primary mb-6 opacity-80 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                    <span class="text-xs uppercase font-mono tracking-widest text-brand-neutral/50 block mb-2">Pilar 03</span>
+                    <h3 class="font-heading text-3xl text-white mb-4">POSICIONAMENTO</h3>
+                    <div class="card-description max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-out">
+                        <p class="text-brand-neutral/80 font-light leading-relaxed mt-4">
+                            Onde você ocupa na mente do cliente. O território que só você pode reivindicar, tornando a concorrência irrelevante.
+                        </p>
+                    </div>
+                </div>
+                <!-- Pilar 04 -->
+                <div class="flashlight-card glass-panel p-8 rounded-xl border border-white/5 group pillar-card">
+                    <div class="beam-border-h"></div>
+                    <iconify-icon icon="solar:microphone-3-bold-duotone" class="text-5xl text-brand-primary mb-6 opacity-80 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                    <span class="text-xs uppercase font-mono tracking-widest text-brand-neutral/50 block mb-2">Pilar 04</span>
+                    <h3 class="font-heading text-3xl text-white mb-4">VOZ</h3>
+                    <div class="card-description max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-out">
+                        <p class="text-brand-neutral/80 font-light leading-relaxed mt-4">
+                            Como sua marca fala. O vocabulário, o ritmo, os manifestos. A personalidade em palavras e narrativas envolventes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE CASES (PORTFOLIO) -->
+    <section id="cases" class="relative bg-brand-base z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 md:px-16">
+            <div class="text-center mb-20 scroll-reveal">
+                <span class="text-xs uppercase font-mono tracking-widest text-brand-primary mb-4 block">O QUE JÁ CONSTRUÍMOS</span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-6 scroll-heading">CASES EM DESTAQUE</h2>
+            </div>
+
+            <!-- Grid container: scroll-snap for mobile, css grid for desktop -->
+            <div class="flex overflow-x-auto pb-10 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-8 snap-x snap-mandatory" style="scrollbar-width: none; -ms-overflow-style: none;">
+                <style>
+                    /* Oculta scrollbar neste container */
+                    div::-webkit-scrollbar { display: none; }
+                </style>
+                
+                <!-- ⚠️ INSTRUÇÃO: Substitua os dados (imagem, título, descrição, tags) pelo conteúdo real de cada case quando for cadastrar o portfolio oficial. -->
+                
+                <!-- Case 01 Placeholder -->
+                <div class="case-card relative shrink-0 w-[85vw] sm:w-[500px] md:w-auto h-[500px] md:h-[600px] rounded-2xl overflow-hidden group snap-center cursor-pointer mr-6 md:mr-0 scroll-reveal">
+                    <!-- Placeholder Visual -->
+                    <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=2574&auto=format&fit=crop" alt="Case Brand" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-500 opacity-60 group-hover:opacity-100"></div>
+                    
+                    <!-- Content (Fixo embaixo, com expansão suave no hover) -->
+                    <div class="absolute inset-x-0 bottom-0 p-8 md:p-12 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                        <span class="text-brand-primary text-xs font-mono uppercase tracking-widest mb-3 border border-brand-primary px-3 py-1 rounded-full w-max backdrop-blur-sm">Fintech • B2B</span>
+                        <h3 class="font-heading text-4xl text-white mb-4 drop-shadow-md">NEXUS BANK</h3>
+                        <!-- A descrição e as tags aparecem elegantemente -->
+                        <div class="overflow-hidden">
+                            <div class="transform translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100 ease-out">
+                                <p class="text-white/80 text-sm font-light mb-6">
+                                    Reposicionamento e arquitetura de marca guiada pelo arquétipo do Mago, desmistificando o mercado financeiro corporativo.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Posicionamento</span>
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Identidade Visual</span>
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Brandbook</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 02 Placeholder -->
+                <div class="case-card relative shrink-0 w-[85vw] sm:w-[500px] md:w-auto h-[500px] md:h-[600px] rounded-2xl overflow-hidden group snap-center cursor-pointer mr-6 md:mr-0 scroll-reveal md:translate-y-12">
+                    <!-- Placeholder Visual -->
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2664&auto=format&fit=crop" alt="Case Brand" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-500 opacity-60 group-hover:opacity-100"></div>
+                    
+                    <div class="absolute inset-x-0 bottom-0 p-8 md:p-12 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                        <span class="text-brand-primary text-xs font-mono uppercase tracking-widest mb-3 border border-brand-primary px-3 py-1 rounded-full w-max backdrop-blur-sm">Health & Wellness</span>
+                        <h3 class="font-heading text-4xl text-white mb-4 drop-shadow-md">AURA CARE</h3>
+                        <div class="overflow-hidden">
+                            <div class="transform translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100 ease-out">
+                                <p class="text-white/80 text-sm font-light mb-6">
+                                    Identidade verbal humana (Prestativo) aliada a um design clean para se destacar no setor de cuidado pessoal como refúgio.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Naming</span>
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Identidade Verbal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 03 Placeholder -->
+                <div class="case-card relative shrink-0 w-[85vw] sm:w-[500px] md:w-auto h-[500px] md:h-[600px] rounded-2xl overflow-hidden group snap-center cursor-pointer mr-6 md:mr-0 scroll-reveal">
+                    <!-- Placeholder Visual -->
+                    <img src="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2820&auto=format&fit=crop" alt="Case Brand" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-500 opacity-60 group-hover:opacity-100"></div>
+                    
+                    <div class="absolute inset-x-0 bottom-0 p-8 md:p-12 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                        <span class="text-brand-primary text-xs font-mono uppercase tracking-widest mb-3 border border-brand-primary px-3 py-1 rounded-full w-max backdrop-blur-sm">Arquitetura</span>
+                        <h3 class="font-heading text-4xl text-white mb-4 drop-shadow-md">KROM BOTANICS</h3>
+                        <div class="overflow-hidden">
+                            <div class="transform translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100 ease-out">
+                                <p class="text-white/80 text-sm font-light mb-6">
+                                    Design system premium inspirado no arquétipo do Criador para uma marca que esculpe o futuro urbano.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Identidade Visual</span>
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Packaging</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 04 Placeholder -->
+                <div class="case-card relative shrink-0 w-[85vw] sm:w-[500px] md:w-auto h-[500px] md:h-[600px] rounded-2xl overflow-hidden group snap-center cursor-pointer md:mr-0 scroll-reveal md:translate-y-12">
+                    <!-- Placeholder Visual -->
+                    <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2670&auto=format&fit=crop" alt="Case Brand" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-500 opacity-60 group-hover:opacity-100"></div>
+                    
+                    <div class="absolute inset-x-0 bottom-0 p-8 md:p-12 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                        <span class="text-brand-primary text-xs font-mono uppercase tracking-widest mb-3 border border-brand-primary px-3 py-1 rounded-full w-max backdrop-blur-sm">Tech • Web3</span>
+                        <h3 class="font-heading text-4xl text-white mb-4 drop-shadow-md">LUMEN NETWORK</h3>
+                        <div class="overflow-hidden">
+                            <div class="transform translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100 ease-out">
+                                <p class="text-white/80 text-sm font-light mb-6">
+                                    Manifesto e identidade visual que traduzem a agilidade e disrupção através da lente do Explorador.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Posicionamento</span>
+                                    <span class="px-3 py-1 text-[10px] uppercase tracking-widest border border-white/20 text-white rounded-full backdrop-blur-md">Manifesto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CTA ao final da seção -->
+            <div class="mt-32 text-center scroll-reveal">
+                <p class="text-xl text-brand-neutral/80 mb-8 max-w-2xl mx-auto">Quer ver sua marca construir uma narrativa tão incrível quanto estas?</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                    <a href="#contato" class="shimmer-btn-wrap cursor-hover">
+                        <div class="shimmer-btn-inner gap-2 bg-brand-accent hover:bg-brand-white transition-colors group px-8 py-4">
+                            <span class="text-sm font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors">INICIE SEU PROJETO</span>
+                            <iconify-icon icon="solar:arrow-right-line-duotone" class="text-lg text-brand-white group-hover:text-brand-base transition-colors"></iconify-icon>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO PROVA SOCIAL (Depoimentos) -->
+    <section class="relative bg-brand-deep z-10 overflow-hidden border-y border-white/5">
+
+        <!-- Parte B: Depoimentos Marquee -->
+        <!-- ⚠️ SUBSTITUIR: depoimentos fictícios para demonstração -->
+        <div class="relative w-full overflow-hidden flex cursor-hover py-8">
+            <!-- Fade masks -->
+            <div class="absolute inset-y-0 left-0 w-[200px] z-10 pointer-events-none" style="background: linear-gradient(to right, rgba(5,48,63,0.85) 0%, rgba(5,48,63,0.5) 30%, rgba(5,48,63,0.15) 65%, transparent 100%);"></div>
+            <div class="absolute inset-y-0 right-0 w-[200px] z-10 pointer-events-none" style="background: linear-gradient(to left, rgba(5,48,63,0.85) 0%, rgba(5,48,63,0.5) 30%, rgba(5,48,63,0.15) 65%, transparent 100%);"></div>
+
+            <div class="marquee-track gap-6 px-3">
+                <!-- Items duplicate sequence 1 -->
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        A Nova Era não entregou um logo. Entregou clareza sobre quem somos e onde queremos chegar.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Fundador</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Startup de Tecnologia</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        Depois do processo, nossa equipe finalmente falava a mesma língua. A consistência nos trouxe resultados.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Diretora de MKT</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Empresa B2B</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        Triplicamos nossas taxas de conversão após criar um posicionamento claro que afasta a concorrência.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">CEO</span>
+                        <span class="block text-[10px] text-brand-neutral/50">E-commerce de Moda</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        A metodologia deles é diferente. Eles ouvem antes de propor, e o resultado final tem muita alma.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Sócio</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Consultoria Jurídica</span>
+                    </div>
+                </div>
+                
+                <!-- Items duplicate sequence 2 (para infinito fluido) -->
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        A Nova Era não entregou um logo. Entregou clareza sobre quem somos e onde queremos chegar.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Fundador</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Startup de Tecnologia</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        Depois do processo, nossa equipe finalmente falava a mesma língua. A consistência nos trouxe resultados.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Diretora de MKT</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Empresa B2B</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        Triplicamos nossas taxas de conversão após criar um posicionamento claro que afasta a concorrência.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">CEO</span>
+                        <span class="block text-[10px] text-brand-neutral/50">E-commerce de Moda</span>
+                    </div>
+                </div>
+                <div class="glass-panel w-[400px] p-8 shrink-0 rounded-2xl flex flex-col justify-between">
+                    <span class="font-heading text-6xl text-brand-primary opacity-20 absolute top-4 left-6">"</span>
+                    <p class="text-brand-neutral font-light leading-relaxed relative z-10 mb-8 mt-4">
+                        A metodologia deles é diferente. Eles ouvem antes de propor, e o resultado final tem muita alma.
+                    </p>
+                    <div>
+                        <span class="block text-xs uppercase tracking-widest font-bold text-white">Sócio</span>
+                        <span class="block text-[10px] text-brand-neutral/50">Consultoria Jurídica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 7 — ARQUÉTIPOS -->
+    <section id="arquetipos" class="relative bg-brand-deep z-10 overflow-x-clip">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#05303F_0%,_transparent_60%)] opacity-30 pointer-events-none"></div>
+        
+        <div class="z-20 w-full mx-auto relative cursor-hover flex flex-col justify-start">
+            <div class="w-full flex flex-col items-center justify-start pb-4">
+
+                <h2 class="font-heading text-4xl md:text-6xl lg:text-7xl text-white mb-8 lg:mb-10 text-center px-4 scroll-heading">TODA MARCA TEM UM ARQUÉTIPO.</h2>
+                <p class="text-sm lg:text-lg text-brand-neutral/80 font-light leading-relaxed max-w-2xl mx-auto mb-12 lg:mb-16 text-center px-4">
+                    Baseado na teoria universal psicanalítica, nosso <span class="text-white font-medium">Atlantis Archetype Oracle</span> revela a identidade arquetípica que pulsa no coração da sua marca. Construindo conexão em um nível subconsciente.
+                </p>
+            </div>
+
+
+            <!-- DESKTOP SWIPER ARCHETYPE SLIDER (Hidden on Mobile) -->
+            <div class="archetype-swiper-wrap hidden md:block">
+                <button class="archetype-swiper-prev cursor-hover" aria-label="Anterior">
+                    <iconify-icon icon="solar:alt-arrow-left-line-duotone" class="text-2xl"></iconify-icon>
+                </button>
+                <button class="archetype-swiper-next cursor-hover" aria-label="Próximo">
+                    <iconify-icon icon="solar:alt-arrow-right-line-duotone" class="text-2xl"></iconify-icon>
+                </button>
+
+                <div class="archetype-swiper swiper">
+                    <div class="swiper-wrapper">
+
+                        <!-- Mago -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🧙</div>
+                                <div class="archetype-card-name">Mago</div>
+                                <div class="archetype-card-keyword">Transformação</div>
+                                <p class="archetype-card-desc">Transforma visões em realidade. Oferece experiências mágicas ou inovadoras que inspiram fascínio e criam o impossível.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Apple</li>
+                                    <li>Tesla</li>
+                                    <li>Disney</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Governante -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">👑</div>
+                                <div class="archetype-card-name">Governante</div>
+                                <div class="archetype-card-keyword">Controle</div>
+                                <p class="archetype-card-desc">Exerce liderança e autoridade, oferecendo produtos de alta qualidade, status e exclusividade para quem busca prestígio.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Mercedes-Benz</li>
+                                    <li>Rolex</li>
+                                    <li>Hugo Boss</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Herói -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🦸</div>
+                                <div class="archetype-card-name">Herói</div>
+                                <div class="archetype-card-keyword">Superação</div>
+                                <p class="archetype-card-desc">Inspira coragem e determinação, encorajando todos a superar limites e atingir a excelência através do desafio.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Nike</li>
+                                    <li>Adidas</li>
+                                    <li>FedEx</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Explorador -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🧭</div>
+                                <div class="archetype-card-name">Explorador</div>
+                                <div class="archetype-card-keyword">Liberdade</div>
+                                <p class="archetype-card-desc">Busca fugir da rotina rumo à aventura. Valoriza a independência e a descoberta autêntica do mundo e de si mesmo.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Jeep</li>
+                                    <li>The North Face</li>
+                                    <li>Patagonia</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Amante -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">💗</div>
+                                <div class="archetype-card-name">Amante</div>
+                                <div class="archetype-card-keyword">Intimidade</div>
+                                <p class="archetype-card-desc">Focado em criar relacionamentos profundos, o amante evoca beleza, sensualidade e uma atração estética irresistível.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Chanel</li>
+                                    <li>Victoria's Secret</li>
+                                    <li>Häagen-Dazs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Bobo -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🎭</div>
+                                <div class="archetype-card-name">Bobo</div>
+                                <div class="archetype-card-keyword">Alegria</div>
+                                <p class="archetype-card-desc">Vive o momento com humor e irreverência, mostrando que as regras podem ser quebradas para aproveitar a vida.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>M&M's</li>
+                                    <li>Old Spice</li>
+                                    <li>Fanta</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Cara Comum -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">👤</div>
+                                <div class="archetype-card-name">Cara Comum</div>
+                                <div class="archetype-card-keyword">Pertencimento</div>
+                                <p class="archetype-card-desc">Acessível e pé-no-chão. Busca a conexão real com as pessoas através de empatia, igualdade e senso de comunidade.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>IKEA</li>
+                                    <li>Levi's</li>
+                                    <li>Havaianas</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Inocente -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🌿</div>
+                                <div class="archetype-card-name">Inocente</div>
+                                <div class="archetype-card-keyword">Otimismo</div>
+                                <p class="archetype-card-desc">Enxerga o mundo de forma positiva e descomplicada, oferecendo soluções simples, honestas e confiáveis.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Coca-Cola</li>
+                                    <li>Dove</li>
+                                    <li>Natura</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Criador -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🎨</div>
+                                <div class="archetype-card-name">Criador</div>
+                                <div class="archetype-card-keyword">Inovação</div>
+                                <p class="archetype-card-desc">Impulsionado pela imaginação e autoexpressão. Foca em construir ferramentas de valor duradouro e originalidade.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Lego</li>
+                                    <li>Adobe</li>
+                                    <li>YouTube</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Protetor -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🛡️</div>
+                                <div class="archetype-card-name">Protetor</div>
+                                <div class="archetype-card-keyword">Cuidado</div>
+                                <p class="archetype-card-desc">Movido pela compaixão e generosidade, dedica-se a cuidar, apoiar e garantir a segurança daqueles ao seu redor.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Johnson & Johnson</li>
+                                    <li>Volvo</li>
+                                    <li>Unicef</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sábio -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">🔮</div>
+                                <div class="archetype-card-name">Sábio</div>
+                                <div class="archetype-card-keyword">Conhecimento</div>
+                                <p class="archetype-card-desc">Valoriza a sabedoria e a busca incessante pela verdade, utilizando a inteligência e a análise para iluminar o mundo.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Google</li>
+                                    <li>BBC</li>
+                                    <li>MIT</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Fora da Lei -->
+                        <div class="swiper-slide">
+                            <div class="glass-panel rounded-2xl">
+                                <div class="archetype-card-emoji">⚡</div>
+                                <div class="archetype-card-name">Fora da Lei</div>
+                                <div class="archetype-card-keyword">Rebeldia</div>
+                                <p class="archetype-card-desc">Questiona o status quo e rompe com convenções estabelecidas, buscando a libertação de sistemas tradicionais.</p>
+                                <ul class="archetype-card-brands">
+                                    <li>Harley-Davidson</li>
+                                    <li>Red Bull</li>
+                                    <li>MTV</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="archetype-cta-wrap">
+                    <a href="#archetype-test-modal" class="shimmer-btn-wrap cursor-hover" id="archetype-cta-btn">
+                        <div class="shimmer-btn-inner gap-3 bg-brand-accent hover:bg-brand-white transition-colors group">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors">
+                                Faça seu Teste de Arquétipo
+                            </span>
+                            <iconify-icon icon="solar:magic-stick-3-bold-duotone" class="text-xl text-brand-white group-hover:text-brand-base transition-colors"></iconify-icon>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MOBILE VERTICAL PIN ARCHETYPES (V5) -->
+            <div class="archetype-mobile-pin block md:hidden">
+                <!-- Indicators (left side) -->
+                <div class="mobile-indicators-overlay absolute left-0 top-0 w-[140px] h-full z-20 flex flex-col justify-center pl-8 pointer-events-none">
+                    <div class="indicator-track relative h-[60vh] flex flex-col justify-between py-6">
+                        <div class="absolute left-0 top-0 w-[1px] h-full bg-white/10"></div>
+                        <div class="active-progress-line absolute left-0 top-0 w-[2px] h-0 bg-brand-primary shadow-[0_0_10px_rgba(32,201,151,0.5)] z-10"></div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-brand-primary" data-index="0">Mago</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="1">Governante</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="2">Herói</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="3">Explorador</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="4">Amante</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="5">Bobo</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="6">Cara Comum</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="7">Inocente</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="8">Criador</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="9">Protetor</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="10">Sábio</div>
+                        <div class="indicator-item pl-2 text-[8px] font-bold uppercase tracking-wider text-white/30" data-index="11">Fora da Lei</div>
+                    </div>
+                </div>
+
+                <div class="archetype-cards-stack" style="margin-left:145px;margin-right:32px">
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="0">
+                        <div class="text-3xl text-brand-primary">🧙</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Mago</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Transformação</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Transforma visões em realidade. Oferece experiências mágicas."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Apple</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Disney</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Tesla</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="1">
+                        <div class="text-3xl text-brand-primary">👑</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Governante</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Controle</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Exerce liderança e autoridade, oferecendo produtos de alta qualidade."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Rolex</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Mercedes</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Louis Vuitton</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="2">
+                        <div class="text-3xl text-brand-primary">🦸</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Herói</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Superação</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Inspira coragem e determinação, encorajando todos a superar limites."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Nike</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Adidas</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Red Bull</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="3">
+                        <div class="text-3xl text-brand-primary">🧭</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Explorador</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Liberdade</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Busca fugir da rotina rumo à aventura. Valoriza a independência."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Jeep</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">The North Face</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">GoPro</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="4">
+                        <div class="text-3xl text-brand-primary">💗</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Amante</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Intimidade</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Focado em criar relacionamentos profundos, evoca beleza e atração."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Chanel</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Victoria's Secret</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Dior</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="5">
+                        <div class="text-3xl text-brand-primary">🎭</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Bobo</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Alegria</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Vive o momento com humor e irreverência, quebrando regras."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">M&M's</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Fanta</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Old Spice</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="6">
+                        <div class="text-3xl text-brand-primary">👤</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Cara Comum</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Pertencimento</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Acessível e pé-no-chão. Busca a conexão real através de empatia."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">IKEA</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Havaianas</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Gap</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="7">
+                        <div class="text-3xl text-brand-primary">🌿</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Inocente</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Otimismo</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Enxerga o mundo de forma positiva, oferecendo soluções simples."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Dove</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Coca-Cola</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Nivea</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="8">
+                        <div class="text-3xl text-brand-primary">🎨</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Criador</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Inovação</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Impulsionado pela imaginação, foca na originalidade duradoura."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Lego</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Adobe</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Moleskine</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="9">
+                        <div class="text-3xl text-brand-primary">🛡️</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Protetor</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Cuidado</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Cuidar, apoiar e garantir a segurança daqueles ao seu redor."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Volvo</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Johnson & Johnson</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">WWF</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="10">
+                        <div class="text-3xl text-brand-primary">🔮</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Sábio</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Conhecimento</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Valoriza a sabedoria e a busca incessante pela verdade."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Google</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Harvard</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">TED</span>
+                        </div>
+                    </div>
+                    <div class="mobile-archetype-card-v2 glass-panel p-6 rounded-2xl flex flex-col gap-4" data-index="11">
+                        <div class="text-3xl text-brand-primary">⚡</div>
+                        <h3 class="font-heading text-xl text-white uppercase tracking-wider">Fora da Lei</h3>
+                        <div class="text-[9px] text-brand-primary uppercase font-bold tracking-widest">Rebeldia</div>
+                        <p class="text-[11px] text-brand-neutral/80 leading-relaxed italic">"Questiona o status quo e rompe com convenções estabelecidas."</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Harley-Davidson</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Diesel</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[8px] text-white/60 uppercase">Red Bull</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile CTA -->
+                <div class="archetype-mobile-cta py-20 flex justify-center">
+                    <a href="#archetype-test-modal" class="shimmer-btn-wrap cursor-hover w-full flex justify-center">
+                        <div class="shimmer-btn-inner gap-3 bg-brand-accent hover:bg-brand-white transition-colors group px-6 py-4 w-full justify-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors">
+                                Faça seu Teste de Arquétipo
+                            </span>
+                            <iconify-icon icon="solar:magic-stick-3-bold-duotone" class="text-xl text-brand-white group-hover:text-brand-base transition-colors"></iconify-icon>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO 8 — CONTATO / CTA -->
+    <section id="contato" class="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-brand-deep to-brand-base overflow-hidden z-[1]">
+        <div class="cta-blob pointer-events-none"></div>
+        
+        <div class="relative z-20 max-w-5xl mx-auto px-6 text-center cursor-hover flex flex-col items-center">
+            <h2 class="font-heading text-5xl sm:text-6xl md:text-8xl lg:text-[10rem] leading-[1.1] md:leading-[0.9] text-white tracking-tighter mix-blend-plus-lighter mb-8">
+                <div><div class="cta-heading-word">PRONTO PARA</div></div>
+                <div><div class="cta-heading-word">CONSTRUIR</div></div>
+                <div><div class="cta-heading-word text-brand-primary">UMA MARCA</div></div>
+                <div><div class="cta-heading-word text-brand-accent">INESQUECÍVEL?</div></div>
+            </h2>
+            
+            <p class="cta-subtext text-lg text-brand-neutral/80 font-light mb-16 max-w-xl text-center">
+                Agende uma conversa estratégica. Sem compromisso. Sem template.<br>Apenas a profundidade que sua marca merece.
+            </p>
+            
+            <div class="cta-button">
+                <!-- ⚠️ SUBSTITUIR: href com mailto ou link real de contato -->
+                <a href="mailto:contato@novaera.studio" class="shimmer-btn-wrap group">
+                    <div class="shimmer-btn-inner gap-3 bg-brand-accent hover:bg-brand-white transition-colors">
+                        <span class="text-sm md:text-lg font-bold uppercase tracking-widest text-brand-white group-hover:text-brand-base transition-colors">
+                            FALAR COM A NOVA ERA
+                        </span>
+                        <iconify-icon icon="solar:arrow-right-up-bold-duotone" class="text-2xl text-brand-white group-hover:text-brand-base transition-colors"></iconify-icon>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cta-subtext mt-32 mb-16 flex gap-8 items-center justify-center opacity-70">
+                <a href="#" class="text-brand-neutral hover:text-brand-white transition-colors">
+                    <iconify-icon icon="mdi:instagram" class="text-3xl"></iconify-icon>
+                </a>
+                <a href="#" class="text-brand-neutral hover:text-brand-white transition-colors">
+                    <iconify-icon icon="mdi:linkedin" class="text-3xl"></iconify-icon>
+                </a>
+                <a href="mailto:contato@novaera.studio" class="text-brand-neutral hover:text-brand-white transition-colors">
+                    <iconify-icon icon="mdi:email-outline" class="text-3xl"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative bg-brand-base border-t border-white/5 pt-16 pb-8 z-10">
+        <div class="beam-border-h top-0 bottom-auto"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <!-- Coluna 1 -->
+                <div>
+                    <h4 class="font-heading text-2xl text-white tracking-widest mb-4">NOVA ERA</h4>
+                    <p class="text-sm text-brand-neutral/60 font-light leading-relaxed max-w-xs mb-6">
+                        Branding & Posicionamento.<br>Do fundo do mar de Atlantis, ideias que emergem para transformar negócios em legados.
+                    </p>
+                </div>
+                <!-- Coluna 2 -->
+                <div class="flex flex-col gap-3">
+                    <a href="#manifesto" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max nav-link">Manifesto</a>
+                    <a href="#processo" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max nav-link">Método</a>
+                    <a href="#pilares" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max nav-link">Pilares</a>
+                    <a href="#arquetipos" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max nav-link">Arquétipos</a>
+                </div>
+                <!-- Coluna 3 -->
+                <div class="flex flex-col gap-3 md:items-end">
+                    <a href="#" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max">Instagram</a>
+                    <a href="#" class="text-sm tracking-widest uppercase font-semibold text-brand-neutral hover:text-brand-primary transition-colors w-max">LinkedIn</a>
+                    <a href="mailto:contato@novaera.studio" class="text-sm tracking-widest font-mono text-brand-neutral hover:text-brand-primary transition-colors w-max mt-4">contato@novaera.studio</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[10px] text-brand-neutral/40 font-medium tracking-widest uppercase text-center md:text-left">
+                    © 2026 Nova Era Branding Studio. Todos os direitos reservados.
+                </p>
+                <div class="text-[10px] text-brand-neutral/30 uppercase tracking-widest">
+                    Desenvolvido com excelência
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Cursor Customizado (Otimizado)
+        const cursor = document.getElementById('cursor');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let isCursorUpdating = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isCursorUpdating) {
+                requestAnimationFrame(updateCursor);
+                isCursorUpdating = true;
+            }
+        }, { passive: true });
+
+        function updateCursor() {
+            cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
+            
+            // Update Parallax Hover Cards
+            document.querySelectorAll('.floating-card').forEach(function(move){
+                let moving_value = 15;
+                let x = (mouseX * moving_value) / 250;
+                let y = (mouseY * moving_value) / 250;
+                
+                if (move.classList.contains('is-hovering')) {
+                    move.style.transform = `translate3d(${x}px, ${y - 10}px, 0) scale(1.05) rotate(-1deg)`;
+                } else {
+                    move.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1) rotate(-1deg)`;
+                }
+            });
+
+            isCursorUpdating = false;
+        }
+
+        document.querySelectorAll('.cursor-hover').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'), { passive: true });
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'), { passive: true });
+        });
+
+        document.querySelectorAll('.floating-card').forEach(card => {
+            card.addEventListener('mouseenter', () => card.classList.add('is-hovering'));
+            card.addEventListener('mouseleave', () => card.classList.remove('is-hovering'));
+        });
+
+        // 2. Parallax Leve foi movido para updateCursor() acima para melhor performance.
+
+        // 3. Flashlight nos cards com glassmorphism
+        document.querySelectorAll('.flashlight-card').forEach(card => {
+            let isFlashlightUpdating = false;
+            card.addEventListener('mousemove', e => {
+                if (!isFlashlightUpdating) {
+                    requestAnimationFrame(() => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                        isFlashlightUpdating = false;
+                    });
+                    isFlashlightUpdating = true;
+                }
+            }, { passive: true });
+        });
+
+        // 4. Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 0.8,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+        });
+
+        // Lenis loop is handled by GSAP ticker on line 1080 for perfect sync
+
+        // 6. Configuração GSAP e Loader
+        gsap.registerPlugin(ScrollTrigger);
+
+        function animateSplitText() {
+            document.querySelectorAll('.split-target').forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = '';
+                words.forEach(word => {
+                    const spanWrap = document.createElement('span');
+                    spanWrap.className = 'word-wrap';
+                    spanWrap.innerHTML = `<span class="word-inner">${word}&nbsp;</span>`;
+                    el.appendChild(spanWrap);
+                });
+            });
+
+            return gsap.to('.word-inner', {
+                y: "0%",
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.1
+            });
+        }
+
+        // Foolproof Initialization to guarantee GSAP timeline execution regardless of browser parsing speeds
+        function initApp() {
+            try {
+                // Lock Scroll during Preloader
+                if (typeof lenis !== 'undefined') lenis.stop();
+                document.body.style.overflow = 'hidden';
+
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    // Unlock Scroll
+                    lenis.start();
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Local object for progress tweening instead of 'this' binding for maximum safety
+            const progress = { val: 0 };
+            const percentEl = document.getElementById('preloader-percent');
+
+            // Phase 3: Preloader Timeline
+            tl.to('.preloader-content', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.2 })
+              // Animate fake progress 0 to 100%
+              .to(progress, { 
+                  val: 100, 
+                  duration: 2.5, 
+                  ease: 'power3.inOut',
+                  onUpdate: () => {
+                      if(percentEl) percentEl.innerText = Math.round(progress.val) + '%';
+                  }
+              }, "-=0.2")
+              // Grow Bar Width sync
+              .to('#preloader-bar', { width: '100%', duration: 2.5, ease: 'power3.inOut' }, "<")
+              // Fade out Preloader Content
+              .to('.preloader-content', { opacity: 0, y: -20, duration: 0.6, ease: 'power2.in' })
+              // Open Dual Curtains
+              .to('.preloader-curtain-top', { yPercent: -100, duration: 1.2, ease: 'power4.inOut' }, "+=0.1")
+              .to('.preloader-curtain-bottom', { yPercent: 100, duration: 1.2, ease: 'power4.inOut' }, "<")
+              // Hide entire preloader container from DOM layout
+              .set('#preloader', { display: 'none' })
+              // Make sure Body opacity is 1 (fallback safety)
+              .set("body", { opacity: 1 })
+              
+              // Enter Navbar
+              .to('#main-header', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, "-=0.8")
+              
+              // Enter Hero Animation sequence
+              .from(".hero-badge", { opacity: 0, y: 20, duration: 0.6 }, "-=0.6")
+              .add(animateSplitText(), "-=0.4") 
+              .from(".hero-subtext", { opacity: 0, y: 30, duration: 0.8, ease: "power3.out" }, "-=0.8")
+              .from(".hero-cta", { opacity: 0, scale: 0.95, duration: 0.6, ease: "back.out(1.5)" }, "-=0.4")
+              .from(".hero-scroll-indicator", { opacity: 0, duration: 0.4 }, "-=0.2")
+              .from(".hero-visual-card", { opacity: 0, x: 40, rotationY: 15, duration: 1, ease: "power3.out"}, "-=1.5");
+              
+            // Phase 3: Mobile Menu Hamburger Logic
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link > *');
+            let isMenuOpen = false;
+
+            if (hamburgerBtn && mobileMenu) {
+                hamburgerBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    hamburgerBtn.classList.toggle('active', isMenuOpen);
+                    
+                    if (isMenuOpen) {
+                        // Open Menu
+                        gsap.to(mobileMenu, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' });
+                        gsap.to(mobileLinks, { y: '0%', stagger: 0.05, duration: 0.6, ease: 'power3.out', delay: 0.1 });
+                        lenis.stop();
+                    } else {
+                        // Close Menu
+                        gsap.to(mobileLinks, { y: '100%', stagger: 0.05, duration: 0.4, ease: 'power2.in' });
+                        gsap.to(mobileMenu, { autoAlpha: 0, duration: 0.4, ease: 'power2.in', delay: 0.2 });
+                        lenis.start();
+                    }
+                });
+
+                // Close menu and navigate when clicking a link
+                document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href');
+                        const targetEl = document.querySelector(targetId);
+                        if (isMenuOpen) {
+                            // Close menu
+                            isMenuOpen = false;
+                            hamburgerBtn.classList.remove('active');
+                            gsap.to(mobileLinks, { y: '100%', stagger: 0.05, duration: 0.4, ease: 'power2.in' });
+                            gsap.to(mobileMenu, { autoAlpha: 0, duration: 0.4, ease: 'power2.in', delay: 0.2, onComplete: () => {
+                                lenis.start();
+                                // Scroll to section after menu closes
+                                if (targetEl) {
+                                    lenis.scrollTo(targetEl, { offset: 0, duration: 1.2 });
+                                }
+                            }});
+                        }
+                    });
+                });
+                
+                // Desktop navbar & general anchor links smooth scroll using Lenis
+                document.querySelectorAll('a[href^="#"]:not(#mobile-menu a)').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const targetId = link.getAttribute('href');
+                        if (targetId && targetId !== '#') {
+                            e.preventDefault();
+                            const targetEl = document.querySelector(targetId);
+                            if (targetEl && typeof lenis !== 'undefined') {
+                                lenis.scrollTo(targetEl, { offset: 0, duration: 1.2 });
+                            }
+                        }
+                    });
+                });
+            }
+            
+            } catch (err) {
+                console.error("Critical error in GSAP initialization:", err);
+                // BRUTE-FORCE FALLBACK: If anything crashes, destroy preloader and unlock site instantly.
+                const p = document.getElementById('preloader');
+                if (p) p.style.display = 'none';
+                document.body.style.overflow = '';
+                document.body.style.opacity = '1';
+                if (typeof lenis !== 'undefined') lenis.start();
+            }
+        } // End initApp
+
+        // Execute reliably
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        
+        // ABSOLUTE FAILSAFE: If after 8.5 seconds the preloader is still on screen (due to timeline freeze or heavy blocking), kill it.
+        setTimeout(() => {
+            const p = document.getElementById('preloader');
+            if (p && getComputedStyle(p).display !== 'none') {
+                p.style.display = 'none';
+                document.body.style.overflow = '';
+                document.body.style.opacity = '1';
+                if (typeof lenis !== 'undefined') lenis.start();
+                console.warn("Failsafe engaged: Preloader was destroyed forcefully.");
+            }
+        }, 8500);
+
+        // 1. Lenis + ScrollTrigger Sync
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            gsap.ticker.lagSmoothing(0);
+
+            // 3. Navbar Scrollspy active state
+            document.querySelectorAll('section[id]').forEach(section => {
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: 'top 50%', end: 'bottom 50%',
+                    onEnter: () => setActiveNav(section.id),
+                    onEnterBack: () => setActiveNav(section.id),
+                });
+            });
+            function setActiveNav(id) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // 4. Global Scroll Reveals
+            gsap.utils.toArray('.scroll-reveal').forEach(el => {
+                gsap.from(el, {
+                    y: 50, opacity: 0, duration: 0.8, ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 80%' }
+                });
+            });
+
+            // Parallax Blobs
+            // Removed GSAP parallax for .liquid-blob because it conflicts with CSS float animation 
+            // and massive backdrop-filters are too heavy for GPU on scroll frame repaints.
+
+            // 5. Seção 2: Manifesto Scrub
+            const manifestoWords = document.querySelectorAll('.manifesto-word');
+            manifestoWords.forEach((word) => {
+                word.style.willChange = 'opacity, transform';
+                gsap.fromTo(word, 
+                    { opacity: 0.1, y: 15 },
+                    { opacity: 1, y: 0,
+                      scrollTrigger: { trigger: word, start: 'top 85%', end: 'top 40%', scrub: 1 }
+                    }
+                );
+            });
+
+            // 6. Seção 3: O Problema (Layered Pinning Effect)
+            gsap.utils.toArray('.sintoma-panel').forEach((panel, i) => {
+                ScrollTrigger.create({
+                    trigger: panel,
+                    start: "top top", 
+                    pin: true, 
+                    pinSpacing: false 
+                });
+            });
+
+            // 7. Seção 4: Processo Timeline
+            const processCards = gsap.utils.toArray('.process-card');
+            if (processCards.length > 0) {
+                gsap.fromTo('.timeline-line', 
+                    { scaleY: 0 },
+                    { scaleY: 1, ease: 'none',
+                      scrollTrigger: { trigger: '.process-section', start: 'top 60%', end: 'bottom 80%', scrub: 1 }
+                    }
+                );
+                processCards.forEach((card, i) => {
+                    gsap.from(card, {
+                        x: i % 2 === 0 ? -80 : 80, opacity: 0, duration: 1,
+                        ease: 'power3.out',
+                        scrollTrigger: { trigger: card, start: 'top 75%' }
+                    });
+                });
+            }
+
+            // 8. Seção 5: Pilares Click Toggle
+            document.querySelectorAll('.pillar-card').forEach(card => {
+                const desc = card.querySelector('.card-description');
+                card.addEventListener('click', () => {
+                    const isOpen = card.classList.contains('is-open');
+                    // Close all other cards first
+                    document.querySelectorAll('.pillar-card.is-open').forEach(other => {
+                        if (other !== card) {
+                            other.classList.remove('is-open');
+                            gsap.to(other.querySelector('.card-description'), { maxHeight: '0px', opacity: 0, duration: 0.4, ease: 'power2.in' });
+                        }
+                    });
+                    if (isOpen) {
+                        card.classList.remove('is-open');
+                        gsap.to(desc, { maxHeight: '0px', opacity: 0, duration: 0.4, ease: 'power2.in' });
+                    } else {
+                        card.classList.add('is-open');
+                        gsap.to(desc, { maxHeight: '200px', opacity: 1, duration: 0.5, ease: 'power2.out' });
+                    }
+                });
+                // Keep hover for desktop
+                card.addEventListener('mouseenter', () => {
+                    if (!card.classList.contains('is-open')) {
+                        gsap.to(desc, { maxHeight: '200px', opacity: 1, duration: 0.5, ease: 'power2.out' });
+                    }
+                });
+                card.addEventListener('mouseleave', () => {
+                    if (!card.classList.contains('is-open')) {
+                        gsap.to(desc, { maxHeight: '0px', opacity: 0, duration: 0.4, ease: 'power2.in' });
+                    }
+                });
+            });
+
+
+
+            // 10. Seção 7: Archetypes Tags Float
+            gsap.utils.toArray('.archetype-tag').forEach((tag, i) => {
+                gsap.to(tag, {
+                    y: Math.random() * 20 - 10,
+                    duration: 2 + Math.random() * 2,
+                    ease: 'sine.inOut',
+                    yoyo: true, repeat: -1,
+                    delay: i * 0.2
+                });
+            });
+
+            // 10b. Seção 7: Arquétipos Mobile Vertical Pin
+            if (typeof ScrollTrigger !== 'undefined') {
+                let mm = gsap.matchMedia();
+                
+                mm.add("(max-width: 767px)", () => {
+                    const pinSection = document.querySelector('.archetype-mobile-pin');
+                    const track = document.querySelector('.archetype-cards-stack');
+                    const cards = gsap.utils.toArray('.archetype-cards-stack .mobile-archetype-card-v2');
+                    const indicators = gsap.utils.toArray('.archetype-mobile-pin .indicator-item');
+                    const progressLine = document.querySelector('.archetype-mobile-pin .active-progress-line');
+
+                    if (!pinSection || !track || cards.length === 0) return;
+
+                    const initVerticalPin = () => {
+                        // Kill existing triggers
+                        ScrollTrigger.getAll().forEach(st => {
+                            if (st.trigger === pinSection) st.kill();
+                        });
+
+                        const totalScroll = track.scrollHeight;
+
+                        // Initial indicator state
+                        gsap.set(indicators[0], { color: '#01859C', scale: 1.1, fontWeight: '700' });
+                        gsap.set(progressLine, { height: `${(1 / indicators.length) * 100}%` });
+
+                        // Pin the section with pinSpacing true
+                        ScrollTrigger.create({
+                            trigger: pinSection,
+                            name: "mobile-pin",
+                            start: 'top top',
+                            end: () => '+=' + totalScroll,
+                            pin: true,
+                            pinSpacing: true
+                        });
+
+                        // Move the track upward
+                        gsap.to(track, {
+                            y: () => -(track.scrollHeight - window.innerHeight),
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: pinSection,
+                                start: 'top top',
+                                end: () => '+=' + totalScroll,
+                                scrub: true,
+                                onUpdate: (self) => {
+                                    const progress = self.progress;
+                                    // Map progress to card index more precisely
+                                    const idx = Math.min(Math.floor(progress * cards.length), cards.length - 1);
+
+                                    indicators.forEach((ind, i) => {
+                                        if (i === idx) {
+                                            gsap.set(ind, { color: '#01859C', scale: 1.1, fontWeight: '700' });
+                                        } else {
+                                            gsap.set(ind, { color: 'rgba(255,255,255,0.3)', scale: 1, fontWeight: '400' });
+                                        }
+                                    });
+                                    gsap.set(progressLine, { height: `${((idx + 1) / indicators.length) * 100}%` });
+                                }
+                            }
+                        });
+
+                        ScrollTrigger.refresh();
+                    };
+
+                    if (document.readyState === 'complete') {
+                        requestAnimationFrame(() => setTimeout(initVerticalPin, 100));
+                    } else {
+                        window.addEventListener('load', () => {
+                            requestAnimationFrame(() => setTimeout(initVerticalPin, 100));
+                        });
+                    }
+                });
+            }
+
+            // 11. Seção 8: Contato CTA Entry
+            const ctaTl = gsap.timeline({ scrollTrigger: { trigger: '#contato', start: 'top 60%' } });
+            ctaTl.from('.cta-heading-word', { y: 120, opacity: 0, stagger: 0.12, duration: 1.2, ease: 'power4.out' })
+                 .from('.cta-blob', { scale: 0, opacity: 0, duration: 2, ease: 'power2.out' }, '-=1')
+                 .from('.cta-subtext', { opacity: 0, y: 30, duration: 0.8 }, '-=0.6')
+                 .from('.cta-button', { opacity: 0, scale: 0.8, duration: 0.8, ease: 'back.out(2)' }, '-=0.4');
+
+            // 12. Scroll-Triggered Word-Reveal Animations for H1/H2 headings
+            document.querySelectorAll('.scroll-heading').forEach(heading => {
+                // Split text into words
+                const text = heading.textContent;
+                const words = text.split(/\s+/).filter(w => w.length > 0);
+                heading.innerHTML = '';
+                words.forEach(word => {
+                    const wrapper = document.createElement('span');
+                    wrapper.style.display = 'inline-block';
+                    wrapper.style.overflow = 'hidden';
+                    wrapper.style.verticalAlign = 'top';
+                    wrapper.style.paddingBottom = '0.1em';
+                    const inner = document.createElement('span');
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(110%)';
+                    inner.style.opacity = '0';
+                    inner.style.willChange = 'transform, opacity';
+                    inner.innerHTML = word + '&nbsp;';
+                    wrapper.appendChild(inner);
+                    heading.appendChild(wrapper);
+                });
+
+                // Animate with ScrollTrigger
+                const innerSpans = heading.querySelectorAll('span > span');
+                gsap.to(innerSpans, {
+                    y: '0%',
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: 'power4.out',
+                    stagger: 0.08,
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: 'top 80%',
+                        once: true
+                    }
+                });
+            });
+
+    </script>
+    
+    <!-- Gamified Archetype Test System -->
+    <div id="archetype-test-modal" class="fixed inset-0 z-[100] bg-[rgba(10,22,40,0.98)] backdrop-blur-2xl hidden opacity-0 flex-col overflow-y-auto transition-opacity duration-700 pointer-events-none" style="overscroll-behavior: contain;">
+        <!-- Modal content dynamically injected by JS -->
+    </div>
+    
+    <!-- Archetype Test Scripts -->
+    <script src="archetype-test-data.js"></script>
+    <script>
+    /* Swiper.js Archetype Slider Init */
+    document.addEventListener('DOMContentLoaded', function() {
+        const archetypeSwiper = new Swiper('.archetype-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            centeredSlides: true,
+            grabCursor: true,
+            loop: true,
+            speed: 500,
+            navigation: {
+                nextEl: '.archetype-swiper-next',
+                prevEl: '.archetype-swiper-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                }
+            }
+        });
+    });
+    </script>
+    <script src="archetype-test-logic.js"></script>
+</body>
+</html>
