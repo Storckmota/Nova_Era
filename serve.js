@@ -5,7 +5,7 @@ const path = require('path');
 const PORT = 3005;
 
 http.createServer((req, res) => {
-    let filePath = '.' + req.url;
+    let filePath = '.' + decodeURIComponent(req.url);
     if (filePath == './') filePath = './index.html';
     
     let extname = path.extname(filePath);
